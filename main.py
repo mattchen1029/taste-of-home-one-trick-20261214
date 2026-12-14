@@ -6,6 +6,9 @@ LINE = "Mum's tomato-and-egg noodles: fry tomatoes in hot oil until they collaps
 
 
 def main():
+    """Write the recipe line, guarding the 200-character gate."""
+    assert 1 <= len(LINE) <= 200, len(LINE)
+    assert "\n" not in LINE
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE)
